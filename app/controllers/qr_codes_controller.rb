@@ -3,7 +3,7 @@ class QrCodesController < ApplicationController
 
   # GET /qr_codes or /qr_codes.json
   def index
-    @qr_codes = QrCode.all
+    @qr_codes = QrCode.order(updated_at: :desc).page(params[:page]).per(4)
   end
 
   # GET /qr_codes/1 or /qr_codes/1.json
@@ -65,6 +65,6 @@ class QrCodesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def qr_code_params
-      params.expect(qr_code: [ :name, :data, :image_url ])
+      params.expect(qr_code: [ :name, :data, :qrcode ])
     end
 end
