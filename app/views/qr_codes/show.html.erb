@@ -7,20 +7,31 @@
 <div class="container mt-4">
   <div class="card">
     <div class="card-body">
-      <h3 class="card-title mb-3"><%= @qr_code.name || "QR Code ##{@qr_code.id}" %></h3>
+      <div class="row g-3 align-items-center">
+        <!-- Left: Text info -->
+        <div class="col-md-8">
+          <h3 class="card-title mb-3"><%= @qr_code.name || "QR Code ##{@qr_code.id}" %></h3>
 
-      <p class="card-text"><strong>Data:</strong><br><%= simple_format(@qr_code.data) %></p>
+          <p class="card-text"><strong>Data:</strong><br><%= simple_format(@qr_code.data) %></p>
 
-      <% if @qr_code.image_url.present? %>
-        <p>
-          <img src="<%= @qr_code.image_url %>" alt="QR Image" class="img-fluid my-3" style="max-width: 300px;">
-        </p>
-      <% end %>
+          <p><strong>Created at:</strong> <%= l @qr_code.created_at, format: :long %></p>
+          <p><strong>Last updated:</strong> <%= l @qr_code.updated_at, format: :long %></p>
 
-      <div class="d-flex gap-2 flex-wrap mt-4">
-        <%= link_to "Edit this QR Code", edit_qr_code_path(@qr_code), class: "btn btn-outline-secondary" %>
-        <%= link_to "Back to QR Codes", qr_codes_path, class: "btn btn-outline-primary" %>
-        <%= button_to "Destroy this QR Code", @qr_code, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+          <div class="d-flex gap-2 flex-wrap mt-4">
+            <%= link_to "Edit this QR Code", edit_qr_code_path(@qr_code), class: "btn btn-outline-secondary" %>
+            <%= link_to "Back to QR Codes", qr_codes_path, class: "btn btn-outline-primary" %>
+            <%= button_to "Destroy this QR Code", @qr_code, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+          </div>
+        </div>
+
+        <!-- Right: QR Code image -->
+        <div class="col-md-4 text-center">
+          <% if @qr_code.qrcode.attached? %>
+            <%= image_tag(url_for(@qr_code.qrcode), class: "img-fluid rounded", alt: "QR Code Image") %>
+          <% else %>
+            <p class="text-muted">No QR code image</p>
+          <% end %>
+        </div>
       </div>
     </div>
   </div>
