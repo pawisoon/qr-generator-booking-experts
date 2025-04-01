@@ -1,0 +1,12 @@
+<% content_for :title, "Editing QR Code" %>
+
+<div class="container mt-4">
+  <h1 class="mb-4">Editing QR Code</h1>
+
+  <%= render "form", qr_code: @qr_code %>
+
+  <div class="mt-4 d-flex gap-2 flex-wrap">
+    <%= link_to "Show this QR Code", @qr_code, class: "btn btn-outline-secondary" %>
+    <%= link_to "Back to QR Codes", qr_codes_path, class: "btn btn-outline-primary" %>
+  </div>
+</div>

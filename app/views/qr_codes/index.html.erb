@@ -1,0 +1,31 @@
+<% content_for :title, "QR Codes" %>
+
+<% if notice.present? %>
+  <div class="alert alert-success" role="alert">
+    <%= notice %>
+  </div>
+<% end %>
+
+<div class="container mt-4">
+  <h1 class="mb-4">QR Codes</h1>
+
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <% @qr_codes.each do |qr_code| %>
+      <div class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= qr_code.name || "QR Code ##{qr_code.id}" %></h5>
+            <p class="card-text">
+              <%= truncate(qr_code.data, length: 100) %>
+            </p>
+            <%= link_to "Show this QR Code", qr_code, class: "btn btn-outline-primary" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-4">
+    <%= link_to "New QR Code", new_qr_code_path, class: "btn btn-primary" %>
+  </div>
+</div>
