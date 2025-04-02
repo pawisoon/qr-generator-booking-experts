@@ -17,7 +17,7 @@ class QrCodesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create qr_code" do
     assert_difference("QrCode.count") do
-      post qr_codes_url, params: { qr_code: { data: @qr_code.data, image_url: @qr_code.image_url, name: @qr_code.name } }
+      post qr_codes_url, params: { qr_code: { data: @qr_code.data, name: @qr_code.name } }
     end
 
     assert_redirected_to qr_code_url(QrCode.last)
@@ -34,7 +34,7 @@ class QrCodesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update qr_code" do
-    patch qr_code_url(@qr_code), params: { qr_code: { data: @qr_code.data, image_url: @qr_code.image_url, name: @qr_code.name } }
+    patch qr_code_url(@qr_code), params: { qr_code: { data: @qr_code.data, name: @qr_code.name } }
     assert_redirected_to qr_code_url(@qr_code)
   end
 

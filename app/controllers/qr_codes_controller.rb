@@ -1,4 +1,5 @@
 class QrCodesController < ApplicationController
+  skip_before_action :authorize
   before_action :set_qr_code, only: %i[ show edit update destroy ]
 
   # GET /qr_codes or /qr_codes.json

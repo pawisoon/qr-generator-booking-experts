@@ -1,0 +1,23 @@
+<% content_for :title, "Users" %>
+
+<% if notice.present? %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= notice %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
+
+<h1 class="mb-4">Users</h1>
+
+<div id="users" class="mb-5">
+  <% @users.each do |user| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <%= render user %>
+        <%= link_to "Show this user", user, class: "btn btn-outline-primary mt-2" %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "New user", new_user_path, class: "btn btn-primary" %>
