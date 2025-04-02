@@ -14,6 +14,12 @@
 
           <p class="card-text"><strong>Data:</strong><br><%= simple_format(@qr_code.data) %></p>
 
+          <% if @qr_code.user.present? %>
+            <p class="card-text"><strong>Created by:</strong> <%= @qr_code.user.name %></p>
+          <% else %>
+            <p class="card-text"><strong>Created by:</strong> <em>Unknown</em></p>
+          <% end %>
+
           <p><strong>Created at:</strong> <%= l @qr_code.created_at, format: :long %></p>
           <p><strong>Last updated:</strong> <%= l @qr_code.updated_at, format: :long %></p>
 
