@@ -15,7 +15,6 @@ class QrCodesTest < ApplicationSystemTestCase
     click_on "New qr code"
 
     fill_in "Data", with: @qr_code.data
-    fill_in "Image url", with: @qr_code.image_url
     fill_in "Name", with: @qr_code.name
     click_on "Create Qr code"
 
@@ -28,7 +27,6 @@ class QrCodesTest < ApplicationSystemTestCase
     click_on "Edit this qr code", match: :first
 
     fill_in "Data", with: @qr_code.data
-    fill_in "Image url", with: @qr_code.image_url
     fill_in "Name", with: @qr_code.name
     click_on "Update Qr code"
 
