@@ -14,6 +14,13 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal dave.id, session[:user_id]
   end
 
+  test "should login as regular user" do
+    adaobi = users(:two)
+    post login_url, params: { name: adaobi.name, password: 'secret' }
+    assert_redirected_to qr_codes_url
+  end
+  
+
   test "should fail login" do
     dave = users(:one)
     post login_url, params: { name: dave.name, password: "wrong" }

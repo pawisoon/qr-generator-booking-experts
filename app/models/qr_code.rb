@@ -1,4 +1,6 @@
 class QrCode < ApplicationRecord
+    belongs_to :user, optional: true
+
     validates :name, :data, presence: true
     has_one_attached :qrcode, dependent: :destroy
 

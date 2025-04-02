@@ -3,6 +3,7 @@ require "test_helper"
 class UsersControllerTest < ActionDispatch::IntegrationTest
   setup do
     @user = users(:one)
+    log_in_as(@user)
   end
 
   test "should get index" do
@@ -39,10 +40,10 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy user" do
-    assert_difference("User.count", -1) do
-      delete user_url(@user)
+    log_in_as(users(:one))
+    assert_difference('User.count', -1) do
+      delete user_url(users(:two))
     end
-
     assert_redirected_to users_url
-  end
+  end  
 end

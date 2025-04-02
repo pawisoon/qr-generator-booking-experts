@@ -3,6 +3,22 @@
 
 This app was created as a part job interview of technical assesment at Booking Experts. 
 
+
+## Features: 
+- QR Code generation with choosen content
+    - QRs saved under logged in account 
+    - Anonymous QR code creation
+- Login form and authorisation
+- QR Code deletion for logged in accounts
+- Admin panel
+    - Administer existing users and create new accounts 
+    - View over user created QRs 
+
+## Technologies used:
+- Ruby on Rails 
+- Bootstrap 5
+- Postresql
+
 ***
 
 # Getting Started with local development
@@ -26,6 +42,28 @@ This app was created as a part job interview of technical assesment at Booking E
 
     `echo 'export qrgenerator_DATABASE_PASSWORD="<YourRolePassword>"' >> ~/.bash_profile`
 
-6. Create database
+6. Create database, migrate and populate with seed data
 
-    `rails db:create`
+    `bin/rails db:create`
+    `bin/rails db:migrate`
+    `bin/rails db:seed`
+
+7. Run bundle install 
+
+    `bundle install`
+
+8. Run app server 
+
+    `rails server --binding=127.0.0.1`
+
+9. Visit 
+
+    `http://localhost:3000/`
+
+
+***
+
+# App Credentials 
+
+To login as `adminUser` or `regularUser` use password `secret`.
+

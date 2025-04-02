@@ -1,8 +1,7 @@
 <div class="w-full">
-  <h1 class="mx-auto text-lg font-bold text-4xl">Welcome</h1>
+  <h2 class="mx-auto text-lg font-bold text-4xl">Welcome</h2>
+  <p> Only admins can see this page.</p>
 
-  <p>
-    It's <%= Time.now %>.
-    We have <%= pluralize(@total_qr_codes, "qr code") %>.
-  </p>
+  <p> It's <%= Time.now %>. </p>
+  <p> We have <%= pluralize(@total_qr_codes, "qr code") %> in system. </p>
 </div>

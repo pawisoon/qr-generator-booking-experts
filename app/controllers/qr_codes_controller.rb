@@ -4,11 +4,31 @@ class QrCodesController < ApplicationController
 
   # GET /qr_codes or /qr_codes.json
   def index
-    @qr_codes = QrCode.order(updated_at: :desc).page(params[:page]).per(4)
+    if current_user&.admin?
+      @qr_codes = QrCode.order(updated_at: :desc).page(params[:page]).per(4)
+    elsif current_user
+      @qr_codes = QrCode.where(user: current_user).order(updated_at: :desc).page(params[:page]).per(4)
+    else
+      @qr_codes = QrCode.none.page(params[:page]).per(4)
+    end
   end
 
   # GET /qr_codes/1 or /qr_codes/1.json
   def show
+    @qr_code = QrCode.find(params[:id])
+  
+    if current_user&.admin?
+      # Admins see everything
+      return
+    elsif current_user && @qr_code.user == current_user
+      # Owner can view
+      return
+    elsif current_user.nil? && session[:last_qr_code_id] == @qr_code.id
+      # Guest can see only immediately after creating
+      return
+    else
+      redirect_to root_path, alert: "You are not authorized to view this QR code."
+    end
   end
 
   # GET /qr_codes/new
@@ -23,9 +43,12 @@ class QrCodesController < ApplicationController
   # POST /qr_codes or /qr_codes.json
   def create
     @qr_code = QrCode.new(qr_code_params)
-
+    @qr_code.user = current_user if current_user
+  
     respond_to do |format|
       if @qr_code.save
+        session[:last_qr_code_id] = @qr_code.id if current_user.nil?
+  
         format.html { redirect_to @qr_code, notice: "Qr code was successfully created." }
         format.json { render :show, status: :created, location: @qr_code }
       else

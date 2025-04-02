@@ -19,26 +19,67 @@
   </head>
 
   <body>
-    <header class="bg-success text-white p-3 mb-4">
-      <div class="container">
-        <h1 class="m-0"> QRCode Generator</h1>
+  <header class="bg-success text-white p-3 mb-4">
+    <div class="container d-flex justify-content-between align-items-center">
+      <!-- Left side: Logo and New QR -->
+      <div class="d-flex align-items-center">
+        <h1 class="m-0 d-flex align-items-center fs-4">
+          <i class="bi bi-upc-scan me-2 fs-3"></i>
+          QRCode Generator
+        </h1>
+
+        <% if current_user %>
+          <%= link_to 'New QR Code', new_qr_code_path, class: 'btn btn-light ms-4' %>
+        <% end %>
       </div>
-    </header>
+
+      <!-- Right side: Greeting and Auth Buttons -->
+      <div class="d-flex align-items-center">
+        <% if current_user %>
+          <span class="me-3 mb-0">Hello, <strong><%= current_user.name %></strong></span>
+
+          <% if current_user.admin? %>
+            <%= link_to 'Admin Panel', admin_url, class: 'btn btn-outline-light me-2' %>
+          <% end %>
+
+          <%= button_to 'Logout', logout_path, method: :delete, class: 'btn btn-light', form_class: 'd-inline' %>
+        <% else %>
+          <%= link_to 'Login', login_path, class: 'btn btn-light' %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+
 
     <div class="container-fluid">
       <div class="row">
-        <% if session[:user_id] %>
-          <nav class="col-md-3 bg-success-subtle p-3">
-            <ul class="nav flex-column">
-              <li class="nav-item"><%= link_to 'QrCodes', qr_codes_path, class: 'nav-link text-dark' %></li>
-              <li class="nav-item"><%= link_to 'Users', users_path, class: 'nav-link text-dark' %></li>
-              <li class="nav-item"><%= button_to 'Logout', logout_path, method: :delete, class: 'btn btn-outline-danger mt-3' %></li>
-            </ul>
+        <% if current_user&.admin? %>
+          <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar p-3 border-end">
+            <div class="position-sticky">
+              <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                  <%= link_to qr_codes_path, class: 'nav-link d-flex align-items-center text-dark' do %>
+                    <i class="bi bi-upc-scan me-2"></i>
+                    QR Codes
+                  <% end %>
+                </li>
+
+                <% if current_user.admin? %>
+                  <li class="nav-item mb-2">
+                    <%= link_to users_path, class: 'nav-link d-flex align-items-center text-dark' do %>
+                      <i class="bi bi-people-fill me-2"></i>
+                      User Management
+                    <% end %>
+                  </li>
+                <% end %>
+              </ul>
+            </div>
           </nav>
         <% end %>
-
-        <main class="col-md-9 p-4">
-          <%= yield %>
+        <main class="col-md-9 p-4 d-flex justify-content-center">
+          <div class="w-100" style="max-width: 960px;">
+            <%= yield %>
+          </div>
         </main>
       </div>
     </div>
