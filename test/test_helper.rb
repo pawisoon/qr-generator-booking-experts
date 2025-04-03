@@ -15,7 +15,7 @@ module ActiveSupport
     end
 
     def log_in_as(user)
-      post login_path, params: { name: user.name, password: 'secret' }
+      post login_path, params: { name: user.name, password: "secret" }
     end
   end
 end
@@ -27,7 +27,7 @@ class ActionDispatch::IntegrationTest
       fill_in :name, with: user.name
       fill_in :password, with: "secret"
       click_on "Login"
-      find "h1", text: "Welcome", wait: 5  # wait for page switching.
+      find "h1", text: "Welcome", wait: 5
     else
       post login_url, params: { name: user.name, password: "secret" }
     end

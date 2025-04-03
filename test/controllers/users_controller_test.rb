@@ -41,9 +41,9 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
   test "should destroy user" do
     log_in_as(users(:one))
-    assert_difference('User.count', -1) do
+    assert_difference("User.count", -1) do
       delete user_url(users(:two))
     end
     assert_redirected_to users_url
-  end  
+  end
 end
