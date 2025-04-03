@@ -69,6 +69,8 @@ class UsersController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.require(:user).permit(:name, :password, :password_confirmation, :admin)
+      permitted = params.require(:user).permit(:name, :password, :password_confirmation)
+      permitted[:admin] = true if current_user&.admin? && params[:user][:admin] == "true"
+      permitted
     end
 end

@@ -71,4 +71,6 @@ end
 gem "rqrcode", "~> 2.2"
 
 # Use kaminari for pagination
-gem 'kaminari'
+gem "kaminari"
+
+gem "devise"

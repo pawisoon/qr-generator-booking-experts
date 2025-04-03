@@ -16,10 +16,10 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
 
   test "should login as regular user" do
     adaobi = users(:two)
-    post login_url, params: { name: adaobi.name, password: 'secret' }
+    post login_url, params: { name: adaobi.name, password: "secret" }
     assert_redirected_to qr_codes_url
   end
-  
+
 
   test "should fail login" do
     dave = users(:one)

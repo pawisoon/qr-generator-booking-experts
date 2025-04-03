@@ -9,7 +9,6 @@ class QrCode < ApplicationRecord
   private
 
   def generate_qrcode
-
     # Create the QR code object
     qrcode = RQRCode::QRCode.new(data)
 
