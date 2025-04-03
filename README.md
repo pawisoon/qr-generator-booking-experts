@@ -17,7 +17,7 @@ This app was created as a part job interview of technical assesment at Booking E
 ## Technologies used:
 - Ruby on Rails 
 - Bootstrap 5
-- Postresql
+- Postgresql
 
 ***
 
