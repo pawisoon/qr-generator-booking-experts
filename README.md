@@ -62,6 +62,14 @@ This app was created as a part job interview of technical assesment at Booking E
 
 
 ***
+## Optional: Use Docker: 
+
+1. Run `docker compose build` to build 
+2. Run `docker compose up` to run app
+3. Visit 
+    `http://localhost:3000/`
+
+***
 
 # App Credentials 
 
