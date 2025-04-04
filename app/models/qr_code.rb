@@ -4,7 +4,7 @@ class QrCode < ApplicationRecord
     validates :name, :data, presence: true
     has_one_attached :qrcode, dependent: :destroy
 
-    before_commit :generate_qrcode, on: :create
+    before_commit :generate_qrcode
 
   private
 
