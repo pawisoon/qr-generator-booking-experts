@@ -68,7 +68,7 @@ group :test do
 end
 
 # Use rqrcode to generate QR codes
-gem "rqrcode", "~> 2.2"
+gem "rqrcode", "~> 3.0"
 
 # Use kaminari for pagination
 gem "kaminari"
